@@ -43,7 +43,7 @@ export default function NavBar() {
   const dashOffset = circumference - (healthScore / 100) * circumference;
 
   return (
-    <nav className="h-[56px] bg-bg-card/80 backdrop-blur-xl border-b border-border-subtle flex items-center justify-between px-6 flex-shrink-0">
+    <nav className="h-[56px] bg-bg-card/80 backdrop-blur-xl border-b border-border-subtle flex items-center justify-between px-16 md:px-32 lg:px-40 flex-shrink-0">
 
       {/* Left: Brand */}
       <div className="flex items-center gap-3">

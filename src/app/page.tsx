@@ -36,7 +36,7 @@ export default function Home() {
         >
           <NavBar />
 
-          <main className="flex-1 flex flex-col gap-4 p-5 overflow-y-auto">
+          <main className="flex-1 flex flex-col gap-4 py-5 px-16 md:px-32 lg:px-40 overflow-y-auto">
 
             {/* Row 1: Hero — Digital Twin + AI Engine */}
             <section className="flex gap-4 min-h-[440px]">
