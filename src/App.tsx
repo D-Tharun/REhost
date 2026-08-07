@@ -7,7 +7,6 @@ import { ControlPanel } from './components/ControlPanel';
 import { RelayMatrix } from './components/RelayMatrix';
 import { VuHistoryGraph } from './components/VuHistoryGraph';
 import { EventsSection } from './components/EventsSection';
-import { Footer } from './components/Footer';
 import { ElectricBackgroundField } from './components/ElectricBackgroundField';
 import { AnalyticsSection } from './components/AnalyticsSection';
 import { DeviceHealthSection } from './components/DeviceHealthSection';
@@ -273,8 +272,6 @@ export default function App() {
         {activeSection === 'events' && <EventsSection events={events} />}
 
       </main>
-
-      <Footer />
     </div>
   );
 }
