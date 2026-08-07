@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .font-display {
+    font-family: 'Sora', sans-serif;
+  }
+  .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Light Theme & Solid Palette Classes */
+  .clean-card {
+    background-color: #FFFFFF;
+    border: 1px solid #1B0C0C;
+    box-shadow: 2px 2px 0px #1B0C0C;
+  }
+
+  .clean-card-hover {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .clean-card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0px #1B0C0C;
+  }
+
+  .clean-pill {
+    background-color: #F5F6F0;
+    border: 1px solid #1B0C0C;
+    border-radius: 9999px;
+  }
+
+  .grid-pattern-light {
+    background-size: 24px 24px;
+    background-image: 
+      linear-gradient(to right, rgba(27, 12, 12, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(27, 12, 12, 0.05) 1px, transparent 1px);
+  }
+}
+
+/* Light scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F6F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #313E17;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1B0C0C;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.animate-dash {
+  animation: dash 1.5s linear infinite;
+}
+
+
+

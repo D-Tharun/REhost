@@ -1,0 +1,1 @@
+import json; f = open(r'C:\Users\WELCOME\.gemini\antigravity-ide\brain\d26a0881-7369-4542-8869-08e3e6a28244\.system_generated\logs\transcript.jsonl', 'r', encoding='utf-8'); print([json.loads(line)['content'] for line in f if 'USER_INPUT' in line][0][:4000])
