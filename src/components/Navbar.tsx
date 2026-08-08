@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { Activity, Zap, Cpu, BarChart3, Radio, SlidersHorizontal, Layers } from 'lucide-react';
+import { Activity, Zap, Cpu, BarChart3, Radio, SlidersHorizontal, Layers, Loader2 } from 'lucide-react';
 import { animate } from 'animejs';
+import type { ConnectionStatus } from '../hooks/useWebSerial';
 
 interface NavbarProps {
   activeSection: string;
@@ -11,6 +12,7 @@ interface NavbarProps {
   isSelfHealingActive: boolean;
   onConnectUSB?: () => void;
   isUsbConnected?: boolean;
+  connectionStatus?: ConnectionStatus;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -22,6 +24,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   isSelfHealingActive,
   onConnectUSB,
   isUsbConnected = false,
+  connectionStatus = 'idle',
 }) => {
   const vuRef = useRef<HTMLSpanElement>(null);
 
@@ -72,7 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Center Navigation Tabs */}
-        <nav className="hidden md:flex items-center gap-1 bg-[#F5F6F0] p-1 border border-[#1B0C0C] rounded-sm overflow-x-auto scrollbar-none shrink-0">
+        <nav className="hidden md:flex items-center gap-1 bg-[#F5F6F0] p-1 border border-[#1B0C0C] rounded-sm overflow-x-auto scrollbar-none min-w-0">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeSection === item.id;
@@ -108,14 +111,21 @@ export const Navbar: React.FC<NavbarProps> = ({
           {onConnectUSB && (
             <button 
               onClick={onConnectUSB}
+              disabled={connectionStatus === 'connecting'}
               className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-[#1B0C0C] text-xs font-bold transition-all ${
-                isUsbConnected 
-                  ? 'bg-[#4C5C2D] text-[#FFFFFF]' 
+                connectionStatus === 'connecting'
+                  ? 'bg-[#FFDE42]/60 text-[#1B0C0C] cursor-wait'
+                  : isUsbConnected 
+                  ? 'bg-[#4C5C2D] text-[#FFFFFF] hover:bg-[#3a4a1f]' 
                   : 'bg-[#FFDE42] text-[#1B0C0C] hover:bg-[#F0CF30] shadow-[2px_2px_0px_0px_rgba(27,12,12,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none'
               }`}
             >
-              <Cpu className="w-3.5 h-3.5" />
-              {isUsbConnected ? 'Hardware Linked' : 'Connect USB'}
+              {connectionStatus === 'connecting' ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Cpu className="w-3.5 h-3.5" />
+              )}
+              {connectionStatus === 'connecting' ? 'Connecting...' : isUsbConnected ? 'Hardware Linked' : 'Connect USB'}
             </button>
           )}
 
@@ -123,7 +133,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="flex items-center gap-1.5">
               <Activity className={`w-3.5 h-3.5 shrink-0 ${vuPercent < 2 ? 'text-[#4C5C2D]' : 'text-[#FF4757] animate-pulse'}`} />
               <span className="text-[#313E17] font-sans font-bold">VU%:</span>
-              <span ref={vuRef} className={`font-bold ${vuPercent < 2 ? 'text-[#1B0C0C]' : 'text-[#FF4757]'}`}>
+              <span 
+                ref={vuRef} 
+                className={`font-bold tabular-nums inline-block min-w-[40px] text-right ${vuPercent < 2 ? 'text-[#1B0C0C]' : 'text-[#FF4757]'}`}
+              >
                 {vuPercent.toFixed(1)}
               </span>
               <span className={`font-bold ${vuPercent < 2 ? 'text-[#1B0C0C]' : 'text-[#FF4757]'}`}>%</span>

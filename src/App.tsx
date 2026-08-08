@@ -10,6 +10,7 @@ import { EventsSection } from './components/EventsSection';
 import { ElectricBackgroundField } from './components/ElectricBackgroundField';
 import { AnalyticsSection } from './components/AnalyticsSection';
 import { DeviceHealthSection } from './components/DeviceHealthSection';
+import { ConnectionToast } from './components/ConnectionToast';
 import { useWebSerial } from './hooks/useWebSerial';
 
 import {
@@ -44,7 +45,7 @@ export default function App() {
   const [isBalanced, setIsBalanced] = useState(true);
   const [beforeAfter, setBeforeAfter] = useState<BeforeAfterSnapshot | null>(null);
   
-  const { isConnected, connect, disconnect, telemetry, sendCommand } = useWebSerial();
+  const { isConnected, connect, disconnect, telemetry, sendCommand, connectionStatus, connectionEvent, lastError } = useWebSerial();
 
   // Override state when hardware telemetry arrives
   useEffect(() => {
@@ -202,7 +203,11 @@ export default function App() {
         isSelfHealingActive={metrics.isSelfHealingActive}
         onConnectUSB={isConnected ? disconnect : connect}
         isUsbConnected={isConnected}
+        connectionStatus={connectionStatus}
       />
+
+      {/* Connection Toast Notification */}
+      <ConnectionToast event={connectionEvent} />
 
       {/* Main Content Area */}
       <main className="flex-1 relative z-10">
